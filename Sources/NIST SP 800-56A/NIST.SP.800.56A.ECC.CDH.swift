@@ -8,9 +8,9 @@ extension NIST.SP.`800`.`56A`.ECC {
 extension NIST.SP.`800`.`56A`.ECC.CDH {
 
     public static func secret(
-        of key: NIST.FIPS.`1865`.ECDSA.P256.PrivateKey,
-        with point: NIST.FIPS.`1865`.ECDSA.P256.PublicKey
-    ) throws(NIST.FIPS.`1865`.ECDSA.P256.Error) -> [UInt8] {
+        of key: NIST.FIPS.`186-5`.ECDSA.P256.PrivateKey,
+        with point: NIST.FIPS.`186-5`.ECDSA.P256.PublicKey
+    ) throws(NIST.FIPS.`186-5`.ECDSA.P256.Error) -> [UInt8] {
         try point.multiplied(by: key).x
     }
 }
