@@ -16,14 +16,14 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/nist-sp-800", branch: "main"),
-        .package(url: "https://github.com/rule-codes/nist-fips-186-5", branch: "main"),
+        .package(url: "https://github.com/rule-codes/nist-fips-186", branch: "main"),
     ],
     targets: [
         .target(
             name: "NIST SP 800-56A",
             dependencies: [
                 .product(name: "NIST SP 800", package: "nist-sp-800"),
-                .product(name: "NIST FIPS 186-5", package: "nist-fips-186-5"),
+                .product(name: "NIST FIPS 186", package: "nist-fips-186"),
             ]
         ),
         .testTarget(

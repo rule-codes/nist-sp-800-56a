@@ -5,7 +5,7 @@ extension NIST.SP.`800`.`56A`.ECC.CDH {
     @Suite
     struct Test {
 
-        typealias P256 = NIST.FIPS.`186-5`.ECDSA.P256
+        typealias P256 = NIST.FIPS.`186`.ECDSA.P256
 
         struct Vector: Sendable, CustomTestStringConvertible {
             let count: Int
