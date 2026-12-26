@@ -2,7 +2,7 @@ public import NIST_FIPS_186
 public import NIST_SP_800
 
 extension NIST.SP.`800`.`56A`.ECC {
-    @frozen public enum CDH {}
+    public enum CDH {}
 }
 
 extension NIST.SP.`800`.`56A`.ECC.CDH {
