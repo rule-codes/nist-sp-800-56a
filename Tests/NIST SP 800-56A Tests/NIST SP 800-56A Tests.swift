@@ -222,5 +222,17 @@ extension NIST.SP.`800`.`56A`.ECC.CDH {
             }
             #expect(secret == (test.valid ? hex(test.shared) : nil))
         }
+
+        @Test
+        func `the secret of P-384 is that of Wycheproof ecdh_secp384r1_ecpoint tcId 1`() throws {
+            typealias P384 = NIST.FIPS.`186`.ECDSA.P384
+            let key = try P384.PrivateKey(rawRepresentation: hex("766e61425b2da9f846c09fc3564b93a6f8603b7392c785165bf20da948c49fd1fb1dee4edd64356b9f21c588b75dfd81"))
+            let point = try P384.PublicKey(
+                uncompressed: hex(
+                    "04790a6e059ef9a5940163183d4a7809135d29791643fc43a2f17ee8bf677ab84f791b64a6be15969ffa012dd9185d8796d9b954baa8a75e82df711b3b56eadff6b0f668c3b26b4b1aeb308a1fcc1c680d329a6705025f1c98a0b5e5bfcb163caa"
+                )
+            )
+            #expect(try NIST.SP.`800`.`56A`.ECC.CDH.secret(of: key, with: point) == hex("6461defb95d996b24296f5a1832b34db05ed031114fbe7d98d098f93859866e4de1e229da71fef0c77fe49b249190135"))
+        }
     }
 }
