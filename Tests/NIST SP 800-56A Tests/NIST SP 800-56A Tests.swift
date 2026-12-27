@@ -207,5 +207,20 @@ extension NIST.SP.`800`.`56A`.ECC.CDH {
             bytes[64] ^= 1
             #expect(throws: P256.Error.notOnCurve) { try P256.PublicKey(uncompressed: bytes) }
         }
+
+        @Test(arguments: Wycheproof.ecdhSecp256r1)
+        func `Wycheproof ECDH secp256r1 vectors`(_ test: Wycheproof.Test) {
+            let digits = test.privateKey.drop { $0 == "0" }
+            let scalar = hex(String(repeating: "0", count: max(0, 64 - digits.count)) + digits)
+            let secret: [UInt8]?
+            do {
+                let key = try P256.PrivateKey(rawRepresentation: scalar)
+                let point = try P256.PublicKey(uncompressed: hex(test.publicKey))
+                secret = try NIST.SP.`800`.`56A`.ECC.CDH.secret(of: key, with: point)
+            } catch {
+                secret = nil
+            }
+            #expect(secret == (test.valid ? hex(test.shared) : nil))
+        }
     }
 }
