@@ -32,10 +32,9 @@ struct `NIST SP 800-56A Differential Tests` {
         ) { input in
             guard let point = try? reference.`public`(of: Array(input[32...])),
                 let key = try? Curve.PrivateKey(rawRepresentation: input[..<32].map(\.bitPattern)),
-                let peer = try? Curve.PublicKey(uncompressed: point.map(\.bitPattern)),
-                let secret = try? NIST.SP.`800`.`56A`.ECC.CDH.secret(of: key, with: peer)
+                let peer = try? Curve.PublicKey(uncompressed: point.map(\.bitPattern))
             else { return [] }
-            return secret.map { Byte(bitPattern: $0) }
+            return NIST.SP.`800`.`56A`.ECC.CDH.secret(of: key, with: peer).map { Byte(bitPattern: $0) }
         } against: { (input: [Byte]) throws(Test::Test.Differential.Libcrypto.Error) in
             guard let point = try reference.`public`(of: Array(input[32...])) else { return [] }
             return try reference.secret(of: Array(input[..<32]), with: point) ?? []
@@ -52,10 +51,9 @@ struct `NIST SP 800-56A Differential Tests` {
         ) { input in
             guard let point = try? reference.`public`(of: Array(input[48...])),
                 let key = try? Curve.PrivateKey(rawRepresentation: input[..<48].map(\.bitPattern)),
-                let peer = try? Curve.PublicKey(uncompressed: point.map(\.bitPattern)),
-                let secret = try? NIST.SP.`800`.`56A`.ECC.CDH.secret(of: key, with: peer)
+                let peer = try? Curve.PublicKey(uncompressed: point.map(\.bitPattern))
             else { return [] }
-            return secret.map { Byte(bitPattern: $0) }
+            return NIST.SP.`800`.`56A`.ECC.CDH.secret(of: key, with: peer).map { Byte(bitPattern: $0) }
         } against: { (input: [Byte]) throws(Test::Test.Differential.Libcrypto.Error) in
             guard let point = try reference.`public`(of: Array(input[48...])) else { return [] }
             return try reference.secret(of: Array(input[..<48]), with: point) ?? []

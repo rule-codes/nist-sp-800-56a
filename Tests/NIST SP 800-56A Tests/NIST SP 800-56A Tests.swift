@@ -198,7 +198,7 @@ extension NIST.SP.`800`.`56A`.ECC.CDH {
         func `the secret is ZIUT of NIST CAVP KAS ECC CDH P-256`(_ vector: Vector) throws {
             let key = try P256.PrivateKey(rawRepresentation: hex(vector.key))
             let point = try P256.PublicKey(uncompressed: hex(vector.point))
-            #expect(try NIST.SP.`800`.`56A`.ECC.CDH.secret(of: key, with: point) == hex(vector.secret))
+            #expect(NIST.SP.`800`.`56A`.ECC.CDH.secret(of: key, with: point) == hex(vector.secret))
         }
 
         @Test
@@ -216,7 +216,7 @@ extension NIST.SP.`800`.`56A`.ECC.CDH {
             do {
                 let key = try P256.PrivateKey(rawRepresentation: scalar)
                 let point = try P256.PublicKey(uncompressed: hex(test.publicKey))
-                secret = try NIST.SP.`800`.`56A`.ECC.CDH.secret(of: key, with: point)
+                secret = NIST.SP.`800`.`56A`.ECC.CDH.secret(of: key, with: point)
             } catch {
                 secret = nil
             }
@@ -232,7 +232,7 @@ extension NIST.SP.`800`.`56A`.ECC.CDH {
                     "04790a6e059ef9a5940163183d4a7809135d29791643fc43a2f17ee8bf677ab84f791b64a6be15969ffa012dd9185d8796d9b954baa8a75e82df711b3b56eadff6b0f668c3b26b4b1aeb308a1fcc1c680d329a6705025f1c98a0b5e5bfcb163caa"
                 )
             )
-            #expect(try NIST.SP.`800`.`56A`.ECC.CDH.secret(of: key, with: point) == hex("6461defb95d996b24296f5a1832b34db05ed031114fbe7d98d098f93859866e4de1e229da71fef0c77fe49b249190135"))
+            #expect(NIST.SP.`800`.`56A`.ECC.CDH.secret(of: key, with: point) == hex("6461defb95d996b24296f5a1832b34db05ed031114fbe7d98d098f93859866e4de1e229da71fef0c77fe49b249190135"))
         }
     }
 }
